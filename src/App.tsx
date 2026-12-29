@@ -19,6 +19,7 @@ import { VoiceAssistantDock } from './components/VoiceAssistantDock';
 import { AlertsDrawer } from './components/AlertsDrawer';
 import { MediaModal } from './components/MediaModal';
 import { SettingsModal } from './components/SettingsModal';
+import { InstallModal } from './components/InstallModal';
 
 const STORAGE_ITEMS_KEY = 'kiroku_voice_items_v1';
 const STORAGE_SETTINGS_KEY = 'kiroku_voice_settings_v2';
@@ -70,6 +71,15 @@ export default function App() {
 
   const [alertsOpen, setAlertsOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [installModalOpen, setInstallModalOpen] = useState(false);
+  const [deferredInstallPrompt, setDeferredInstallPrompt] = useState<any>(null);
+  const [isAppInstalled, setIsAppInstalled] = useState<boolean>(() => {
+    if (typeof window === 'undefined') return false;
+    return (
+      window.matchMedia('(display-mode: standalone)').matches ||
+      Boolean((window.navigator as any).standalone)
+    );
+  });
   const [modalOpen, setModalOpen] = useState(false);
   const [editingItem, setEditingItem] = useState<MediaItem | null>(null);
   const [defaultModalStatus, setDefaultModalStatus] = useState<MediaStatus>('pending');
@@ -84,6 +94,40 @@ export default function App() {
   const [lastQueryAnswer, setLastQueryAnswer] = useState<string | null>(null);
   const [lastEngine, setLastEngine] = useState<'gemini' | 'local-nlp' | null>(null);
   const [lastChanges, setLastChanges] = useState<AppliedChange[]>([]);
+
+  useEffect(() => {
+    const handleBeforeInstall = (e: Event) => {
+      e.preventDefault();
+      setDeferredInstallPrompt(e);
+    };
+    const handleAppInstalled = () => {
+      setIsAppInstalled(true);
+      setDeferredInstallPrompt(null);
+      setInstallModalOpen(false);
+    };
+    window.addEventListener('beforeinstallprompt', handleBeforeInstall);
+    window.addEventListener('appinstalled', handleAppInstalled);
+    return () => {
+      window.removeEventListener('beforeinstallprompt', handleBeforeInstall);
+      window.removeEventListener('appinstalled', handleAppInstalled);
+    };
+  }, []);
+
+  const handleInstallClick = async () => {
+    if (deferredInstallPrompt) {
+      deferredInstallPrompt.prompt();
+      try {
+        const choice = await deferredInstallPrompt.userChoice;
+        if (choice?.outcome === 'accepted') {
+          setDeferredInstallPrompt(null);
+        }
+      } catch {
+        // ignore
+      }
+      return;
+    }
+    setInstallModalOpen(true);
+  };
 
   useEffect(() => {
     applyThemeToDocument({
@@ -402,6 +446,8 @@ export default function App() {
         onChangeAccent={handleChangeAccent}
         isListening={isListening}
         onTriggerVoice={() => setVoiceTriggerCount((c) => c + 1)}
+        isAppInstalled={isAppInstalled}
+        onInstallClick={handleInstallClick}
       />
 
       <main className="mx-auto max-w-7xl space-y-6 px-4 pt-5 sm:px-6">
@@ -597,6 +643,14 @@ export default function App() {
         onSaveSettings={setSettings}
         onImportCatalog={(imported) => setItems(imported)}
         onResetDemo={() => setItems(INITIAL_CATALOG)}
+      />
+
+      <InstallModal
+        open={installModalOpen}
+        isInstalled={isAppInstalled}
+        canPromptNative={Boolean(deferredInstallPrompt)}
+        onTriggerNativeInstall={handleInstallClick}
+        onClose={() => setInstallModalOpen(false)}
       />
     </div>
   );

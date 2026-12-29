@@ -1,5 +1,6 @@
 import {
   Bell,
+  Download,
   LayoutGrid,
   List,
   Mic,
@@ -35,6 +36,8 @@ interface HeaderProps {
   onChangeAccent: (accent: string, customHex?: string) => void;
   isListening: boolean;
   onTriggerVoice: () => void;
+  isAppInstalled: boolean;
+  onInstallClick: () => void;
 }
 
 export function Header({
@@ -60,6 +63,8 @@ export function Header({
   onChangeAccent,
   isListening,
   onTriggerVoice,
+  isAppInstalled,
+  onInstallClick,
 }: HeaderProps) {
   return (
     <header className="surface-header sticky top-0 z-30 border-b backdrop-blur-xl transition-colors">
@@ -158,6 +163,16 @@ export function Header({
                 <span className="hidden lg:inline text-sub">Google & IA</span>
               )}
               <Settings className="h-4 w-4 icon-accent" />
+            </button>
+
+            <button
+              type="button"
+              onClick={onInstallClick}
+              className="btn-accent inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold shadow-md transition"
+              title="Instalar Mis Notas en este dispositivo"
+            >
+              <Download className="h-4 w-4" />
+              <span>{isAppInstalled ? 'Instalada' : 'Descargar'}</span>
             </button>
           </div>
         </div>
