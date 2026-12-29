@@ -1,0 +1,157 @@
+@import "tailwindcss";
+
+:root {
+  --bg-page: #f4f6fb;
+  --bg-glow-1: rgba(99, 102, 241, 0.12);
+  --bg-glow-2: rgba(6, 182, 212, 0.10);
+  --bg-glow-3: rgba(236, 72, 153, 0.08);
+  --bg-header: rgba(255, 255, 255, 0.92);
+  --bg-section: rgba(255, 255, 255, 0.84);
+  --bg-card: #ffffff;
+  --bg-card-hover: #ffffff;
+  --bg-elevated: #ffffff;
+  --bg-subtle: #eef2f9;
+  --bg-input: #f1f5f9;
+  --bg-dock: rgba(255, 255, 255, 0.96);
+  --border-soft: rgba(15, 23, 42, 0.11);
+  --border-strong: rgba(15, 23, 42, 0.20);
+  --text-main: #0f172a;
+  --text-sub: #334155;
+  --text-muted: #64748b;
+  --shadow-card: 0 8px 24px -10px rgba(15, 23, 42, 0.12), 0 2px 6px -2px rgba(15, 23, 42, 0.06);
+  --shadow-dock: 0 20px 45px -12px rgba(15, 23, 42, 0.20);
+  --spotlight-bg: linear-gradient(135deg, rgba(254, 243, 199, 0.85), rgba(255, 255, 255, 0.95) 55%, rgba(255, 228, 230, 0.75));
+  --spotlight-border: rgba(245, 158, 11, 0.35);
+  --accent-1: #7c3aed;
+  --accent-2: #4f46e5;
+  --accent-soft: rgba(124, 58, 237, 0.15);
+  --accent-border: rgba(124, 58, 237, 0.42);
+}
+
+@layer base {
+  body {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    min-height: 100vh;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: 'Space Grotesk', sans-serif;
+  }
+}
+
+.surface-header {
+  background-color: var(--bg-header);
+  border-color: var(--border-soft);
+}
+
+.surface-section {
+  background-color: var(--bg-section);
+  border-color: var(--border-soft);
+  box-shadow: var(--shadow-card);
+}
+
+.surface-card {
+  background-color: var(--bg-card);
+  border-color: var(--border-soft);
+  box-shadow: var(--shadow-card);
+}
+
+.surface-card:hover {
+  background-color: var(--bg-card-hover);
+  border-color: var(--accent-border);
+}
+
+.surface-elevated {
+  background-color: var(--bg-elevated);
+  border-color: var(--border-strong);
+}
+
+.surface-subtle {
+  background-color: var(--bg-subtle);
+  border-color: var(--border-soft);
+}
+
+.surface-input {
+  background-color: var(--bg-input);
+  border-color: var(--border-soft);
+  color: var(--text-main);
+}
+
+.surface-input::placeholder {
+  color: var(--text-muted);
+}
+
+.surface-input:focus {
+  border-color: var(--accent-1);
+}
+
+.surface-dock {
+  background-color: var(--bg-dock);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-dock);
+}
+
+.surface-spotlight {
+  background: var(--spotlight-bg);
+  border-color: var(--spotlight-border);
+  box-shadow: var(--shadow-card);
+}
+
+.text-main {
+  color: var(--text-main);
+}
+
+.text-sub {
+  color: var(--text-sub);
+}
+
+.text-muted {
+  color: var(--text-muted);
+}
+
+.icon-accent {
+  color: var(--accent-1);
+}
+
+.btn-accent {
+  background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+  color: #ffffff;
+}
+
+.btn-accent:hover {
+  filter: brightness(1.08);
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.35);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.55);
+}
+
+@keyframes voiceWave {
+  0%, 100% { transform: scaleY(0.35); }
+  50% { transform: scaleY(1); }
+}
+
+.animate-voice-wave {
+  animation: voiceWave 0.9s ease-in-out infinite;
+}
+
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(225, 29, 72, 0.5); }
+  70% { box-shadow: 0 0 0 18px rgba(225, 29, 72, 0); }
+}
+
+.animate-mic-glow {
+  animation: pulseGlow 1.8s infinite;
+}
